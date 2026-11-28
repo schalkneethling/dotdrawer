@@ -14,6 +14,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # CodeQL fails when its init and analyze steps run different versions,
+    # so every github/codeql-action step must move in one pull request.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"
     cooldown:
       default-days: 7
       include:
